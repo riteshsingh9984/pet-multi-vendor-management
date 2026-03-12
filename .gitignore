@@ -1,0 +1,6 @@
+# Brain / AI artifacts
+.gemini/
+
+# OS
+.DS_Store
+Thumbs.db

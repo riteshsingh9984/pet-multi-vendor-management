@@ -1,0 +1,46 @@
+# Compiled class files
+target/
+*.class
+
+# Logs
+*.log
+backend.log
+logs/
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Spring Boot
+spring.log
+
+# H2 Database files (if file-based)
+*.db
+*.mv.db
+*.trace.db
+
+# Uploaded media files (do not commit user uploads)
+uploads/
+
+# Environment / Secrets
+.env
+application-prod.properties
+application-secret.properties
+
+# OS
+Thumbs.db
+.DS_Store

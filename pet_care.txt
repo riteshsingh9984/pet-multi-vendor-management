@@ -1,0 +1,3096 @@
+More Detailed Doc
+
+Product Requirements Document: Pet Care
+Multi-Vendor E-Commerce Platform
+Executive Summary
+Project Overview
+A specialized multi-vendor marketplace exclusively for pet care products and
+services targeting the Indian market, competing with Zigly, Supertails, and
+Petsworld. The platform connects pet parents with verified vendors offering food,
+healthcare, toys, grooming, accessories, and services across dogs, cats, birds,
+small pets, and aquatic species.
+
+Business Objectives
+-​
+-​
+-​
+-​
+-​
+
+Achieve 50,000 registered users and 200 active vendors within first year
+Generate ₹5 crore GMV (Gross Merchandise Value) by month 12
+Capture 5% market share in metro cities (Delhi, Mumbai, Bangalore,
+Hyderabad)
+Establish 30% subscription adoption rate for recurring revenue
+Maintain 15-20% commission structure similar to competitors
+
+Target Audience
+Primary: Urban pet parents aged 25-45, monthly income ₹50k+, smartphone
+users Secondary: Veterinarians, pet shelters, breeders, pet cafes (B2B segment)
+
+Success Metrics
+Metric
+
+Target (6 months)
+
+Target (12 months)
+
+Monthly Active Users
+
+15,000
+
+50,000
+
+Conversion Rate
+
+2.5%
+
+4%
+
+Average Order Value
+
+₹1,200
+
+₹1,800
+
+Metric
+
+Target (6 months)
+
+Target (12 months)
+
+Customer Retention
+
+35%
+
+55%
+
+Subscription Users
+
+15%
+
+30%
+
+Market Analysis
+Industry Landscape
+The Indian pet care market reached ₹6,500 crores in 2025, growing at 15-18%
+CAGR. E-commerce penetration stands at 22% with urbanization driving demand
+for premium products, subscriptions, and convenience services like Zigly's
+experience centers and Supertails' 24-hour delivery.
+
+Competitive Positioning
+Competitor
+
+Strengths
+
+Weaknesses
+
+Our Differentiation
+
+Zigly
+
+600k+ community,
+offline stores, Zigly+
+subscription
+
+Limited vendor
+diversity, higher
+pricing
+
+Multi-vendor for price
+competitiveness
+
+Supertails
+
+17k+ SKUs, 24-hr
+delivery in 24 cities
+
+Single-vendor
+inventory risk
+
+Vendor redundancy,
+broader availability
+
+Petsworld
+
+Established brand
+(20+ years)
+
+Outdated UI/UX
+
+Modern tech stack,
+mobile-first
+
+Heads Up For Tails
+
+Premium
+positioning, brand
+trust
+
+Niche luxury
+segment
+
+Mass + premium hybrid
+
+Market Gaps
+Limited multi-vendor platforms for price comparison
+-​ Lack of hyper-local same-day delivery beyond metros
+-​
+
+No unified vet consultation + product marketplace
+-​ Insufficient pet-specific customization (breed, age, health)
+-​
+
+User Personas
+Persona 1: First-Time Pet Parent (Priya)
+●​ Demographics: 28, software engineer, Bangalore, ₹80k/month income
+●​ Behavior: Adopted Labrador puppy, overwhelmed by product choices,
+seeks guidance
+●​ Pain Points: Doesn't know which brands to trust, needs breed-specific
+recommendations
+●​ Goals: Find complete starter kit, learn through blog/videos, consult vet
+affordably
+●​ Tech: Android user, prefers app, uses UPI/card payments
+
+Persona 2: Experienced Multi-Pet Owner (Rajesh)
+●​ Demographics: 38, entrepreneur, Mumbai, 2 cats + 1 dog, ₹2.5L/month
+income
+●​ Behavior: Bulk buyer, subscribes to food/litter, price-sensitive on
+commodities
+●​ Pain Points: Managing multiple subscriptions, tracking deliveries,
+out-of-stock issues
+●​ Goals: Consolidate purchases, save via subscriptions, quick reordering
+●​ Tech: iOS + web user, prefers net banking/credit card
+
+Persona 3: Vendor/Small Business (Ankita)
+●​
+●​
+●​
+●​
+●​
+
+Demographics: 32, runs homemade pet treats business, Pune
+Behavior: Sells on Instagram, seeks wider reach, limited tech skills
+Pain Points: Payment delays, logistics complexity, inventory management
+Goals: Easy product listing, automated payments, business analytics
+Tech: Android, basic computer literacy
+
+Detailed Feature Specifications
+1. User Authentication & Onboarding
+1.1 Registration & Login
+Feature
+
+Description
+
+Priority
+
+Platform
+
+Email/Password Sign-up
+
+Standard form with
+validation, email
+verification OTP
+
+P0
+
+Web, Mobile
+
+Google OAuth
+
+One-click login via
+Google account
+
+P0
+
+Web, Mobile
+
+Phone/OTP Login
+
+Mobile number +
+6-digit OTP
+(SMS/WhatsApp)
+
+P0
+
+Mobile
+
+Apple Sign-In
+
+iOS requirement for
+App Store approval
+
+P1
+
+Mobile (iOS)
+
+Social Login
+
+Facebook/Instagra
+m integration
+
+P2
+
+Web, Mobile
+
+Guest Checkout
+
+Allow purchases
+without registration
+
+P1
+
+Web(Optional)
+
+User Flow:
+1.​ User selects sign-up method
+2.​ Enters credentials/authorizes
+3.​ Receives OTP (if phone-based)
+4.​ Creates profile with pet details
+5.​ Redirected to personalized homepage
+
+1.2 Profile Creation & Pet Profiles
+
+Subfeature
+
+Details
+
+Data Captured
+
+Pet Profile Setup
+
+Multi-pet support, each
+with photo
+
+Name, type
+(dog/cat/bird/etc.), breed,
+age, weight, gender, health
+conditions
+
+Pet Parent Details
+
+User information
+
+Full name, phone, email,
+addresses (multiple),
+preferences
+
+Health Records
+
+Upload vaccination,
+prescriptions
+
+Document storage
+(PDF/images), expiry alerts
+
+Breed Intelligence
+
+AI-powered product
+suggestions
+
+Breed-specific needs (e.g.,
+Labrador joint care)
+
+Birthday Reminders
+
+Celebration discounts
+
+Pet DOB, annual discount
+code auto-generation
+
+Technical Requirements:
+Image upload: Max 5MB, formats JPG/PNG/WebP
+-​ Document storage: S3 bucket with encryption
+-​ Recommendation engine: Collaborative filtering based on breed data
+-​
+
+2. Product Discovery & Search
+2.1 Homepage Personalization
+
+Component
+
+Functionality
+
+Data Source
+
+Hero Banner
+
+Dynamic promotions,
+seasonal offers
+
+Admin-configured, A/B
+tested
+
+Component
+
+Functionality
+
+Data Source
+
+Pet-Specific Feed
+
+Products for user's
+registered pets
+
+Pet profile data +
+browsing history
+
+Trending Products
+
+Real-time popular items
+
+Redis cache of hourly
+sales data
+
+Deals/Offers Section
+
+Flash sales, bundle
+discounts
+
+Vendor promotions +
+platform deals
+
+New Arrivals
+
+Recent 30-day listings
+
+Product creation
+timestamp
+
+Content Cards
+
+Blog posts, care tips
+
+CMS integration
+
+Filter Type
+
+Options
+
+Implementation
+
+Pet Type
+
+Dog, Cat, Bird, Fish,
+Category taxonomy
+Small Pets
+(rabbit/hamster), Reptile
+
+Product Category
+
+Food, Treats, Toys,
+Grooming,
+Health/Pharma,
+Accessories, Furniture,
+Travel
+
+2.2 Advanced Search & Filters
+
+Multi-level hierarchy
+
+Filter Type
+
+Options
+
+Implementation
+
+Brand
+
+Pedigree, Royal Canin,
+Whiskas, etc. (500+
+brands)
+
+Algolia/Meilisearch
+indexing
+
+Life Stage
+
+Puppy/Kitten, Adult,
+Senior
+
+Age-based mapping
+
+Health Need
+
+Digestive, Skin/Coat,
+Joint, Weight
+Management, Dental
+
+Tag-based filtering
+
+Price Range
+
+₹0-500, ₹500-1500,
+₹1500-3000, ₹3000+
+
+Slider + preset ranges
+
+Rating
+
+4★+, 4.5★+
+
+Aggregate review scores
+
+Discount
+
+10%+, 25%+, 50%+
+
+Percentage calculation
+
+Availability
+
+In Stock, Same-Day
+Delivery, Pre-Order
+
+Real-time inventory
+check
+
+Vendor Rating
+
+Verified Seller, Top Rated
+(4.5★+)
+
+Vendor performance
+metrics
+
+Search Features:
+-​
+-​
+-​
+-​
+-​
+
+Autocomplete with typo tolerance
+Voice search (mobile app)
+Image search (upload pet photo, get product suggestions)
+Barcode scanner for quick reordering
+Recent searches history (last 10)
+
+-​
+
+Trending search suggestions
+
+2.3 Product Listing Page (PLP)
+
+●​ Display Modes: Grid (default), List view
+●​ Sorting Options: Relevance, Price (Low-High/High-Low), Newest, Best
+Sellers, Rating, Discount
+●​ Quick Actions: Add to cart, Add to wishlist, Compare (up to 4 products)
+●​ Lazy Loading: Infinite scroll with pagination fallback
+
+3. Product Detail Page (PDP)
+3.1 Product Information Architecture
+
+Section
+
+Content
+
+Features
+
+Image Gallery
+
+5-10 high-res images,
+360° view option, zoom
+
+Swipe/carousel, video
+embeds
+(YouTube/Vimeo)
+
+Product Title
+
+Name + brand + variant
+
+SEO-optimized H1 tag
+
+Pricing Module
+
+MRP, selling price,
+discount %, GST details
+
+Dynamic pricing for
+subscriptions
+
+Variant Selector
+
+Size, flavor, color, pack
+quantity
+
+Stock check per variant,
+out-of-stock alerts
+
+Seller Information
+
+Vendor name, rating,
+response time
+
+Link to vendor storefront
+
+Delivery Estimator
+
+Pincode input, estimated
+date/time
+
+Integration with logistics
+APIs zigly
+
+Section
+
+Content
+
+Features
+
+Ratings & Reviews
+
+Aggregate score, verified Star distribution chart,
+purchases, filters
+photo reviews
+
+Product Description
+
+Features, ingredients,
+usage instructions
+
+Expandable/collapsible
+tabs
+
+Specifications
+
+Dimensions, weight, age
+suitability, certifications
+
+Structured table format
+
+Similar Products
+
+AI recommendations
+
+Collaborative +
+content-based filtering
+
+Feature
+
+Description
+
+User Benefit
+
+Q&A Section
+
+User questions answered Pre-purchase clarity
+by vendor/community
+
+Size Guide
+
+Charts for
+apparel/collars
+
+Reduces returns
+
+Vet Recommendations
+
+Badge for vet-approved
+products
+
+Trust signal
+
+Subscription Option
+
+Subscribe & Save toggle
+(10-15% off)
+
+Recurring revenue
+
+Notify Me
+
+Alert when back in stock
+
+Capture demand
+
+3.2 Interactive Features
+
+Feature
+
+Description
+
+User Benefit
+
+Share
+
+WhatsApp, Facebook,
+Copy link
+
+Viral growth
+
+Technical Specs:
+Lazy load images: WebP format, 800x800px thumbnails
+-​ JSON-LD schema for rich snippets (price, rating, availability)
+-​ Real-time inventory sync every 5 minutes
+-​
+
+4. Shopping Cart & Checkout
+4.1 Cart Management
+
+Functionality
+
+Details
+
+Edge Cases
+
+Add to Cart
+
+Variants with quantity
+selector (1-10)
+
+Max quantity per SKU:
+10 units
+
+Cart Persistence
+
+Synced across devices
+for logged-in users
+
+30-day expiry for guest
+carts
+
+Multi-Vendor Separation
+
+Clear vendor grouping
+with individual totals
+
+Shipping calculated per
+vendor
+
+Price Breakdown
+
+Item total, discount,
+shipping, GST (18% on
+pet food)
+
+Real-time recalculation
+
+Functionality
+
+Details
+
+Edge Cases
+
+Coupon Application
+
+Promo codes
+(flat/percentage/free
+shipping)
+
+Max 1 coupon per order,
+validation rules
+
+Save for Later
+
+Move items without
+deleting
+
+Unlimited items, manual
+cleanup
+
+Stock Validation
+
+Real-time check before
+checkout
+
+Auto-remove OOS items,
+notify user
+
+Recommendations
+
+Cross-sells (e.g.,
+shampoo + conditioner)
+
+AI-driven, 3-4
+suggestions
+
+4.2 Checkout Flow (Multi-Step)
+
+Step 1: Address Selection
+Saved addresses list (default, home, office tags)
+-​ Add new address: Google Maps autocomplete, landmark field
+-​ Validation: Pincode serviceable check via logistics API
+-​
+
+4. Shopping Cart & Checkout (Continued)
+4.2 Checkout Flow (Multi-Step) - Continued
+
+Option
+
+Timeline
+
+Cost
+
+Availability
+
+Standard Delivery
+
+3–5 business days
+
+₹40–80 per
+vendor
+
+Pan-India
+
+Option
+
+Timeline
+
+Cost
+
+Availability
+
+Express Delivery
+
+1–2 business days
+
+₹100–150 per
+vendor
+
+50+ cities
+
+Same-Day
+Delivery
+
+4–8 hours
+
+₹150–200 per
+vendor
+
+10 metro cities
+
+Scheduled
+Delivery
+
+Choose date/time +₹50
+slot
+
+Available
+locations only
+
+Store Pickup
+
+Self-collection
+from vendor/hub
+
+If vendor enabled
+
+Free
+
+●​ Free Shipping: Orders above ₹499 per vendor (configurable threshold)
+●​ Cold Chain: Automatic for perishables (food/medicine), +₹50 charge
+●​ Delivery Instructions: Gate code, pet warning, contactless options
+Step 3: Payment Method
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Saved cards (tokenized, PCI-DSS compliant)
+UPI (GPay/PhonePe/Paytm via Razorpay) razorpay
+Netbanking (all major banks)
+Wallets (Paytm/Mobikwik/Amazon Pay)
+EMI options (₹3000+ orders, 3/6/9 months)
+Cash on Delivery (₹50 charge, verification required)
+Pay Later (LazyPay/Simpl integration)
+Split Payment (gift cards + primary method)
+
+Step 4: Order Review
+Complete summary with all charges
+-​ Gift wrapping option (+₹50, message card)
+-​ Donation to animal shelter (₹10/₹50/₹100)
+-​
+
+Terms acceptance checkbox
+-​ Place Order CTA with loading state
+-​
+
+Post-Order:
+Order confirmation page with order ID
+-​ Email/SMS/WhatsApp notification
+-​ Payment receipt (GST invoice)
+-​ Track order link immediate access
+-​
+
+5. Order Management System
+5.1 Order Tracking & Status
+
+Status
+
+Description
+
+User Actions
+
+Vendor Actions
+
+Order Placed
+
+Payment
+confirmed,
+awaiting vendor
+acceptance
+
+View details,
+Contact seller
+
+Accept/Reject
+(24hr window)
+
+Confirmed
+
+Vendor accepted,
+preparing
+shipment
+
+Modify address (if Print shipping
+not shipped)
+label, Pack items
+
+Shipped
+
+Picked up by
+courier
+
+Live tracking,
+Expected delivery
+
+Update tracking
+number
+
+Out for Delivery
+
+Last-mile delivery
+in progress
+
+Call delivery
+partner
+
+Monitor delivery
+
+Delivered
+
+Successfully
+handed over
+
+Confirm delivery,
+Review
+
+Mark complete,
+Request review
+
+Status
+
+Description
+
+User Actions
+
+Vendor Actions
+
+Cancelled
+
+User/vendor/syst
+em cancellation
+
+Refund status
+check
+
+Restock inventory
+
+Returned
+
+User initiated
+return
+
+Track return
+pickup
+
+Inspect & process
+refund
+
+Refunded
+
+Money credited
+back
+
+View refund
+details
+
+Receive deduction
+notice
+
+5.2 Order History & Details
+
+Order List View:
+Filters: Date range, status, vendor, price range
+-​ Search by order ID, product name
+-​ Download invoice (PDF)
+-​ Bulk actions: Track all, Cancel multiple
+-​
+
+Order Detail Page:
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Timeline with timestamps
+Item details with images
+Vendor contact info
+Delivery partner details (name, phone, vehicle)
+Live map tracking (Google Maps API)
+Invoice download
+Return/Exchange eligibility (7 days from delivery)
+Report issue button
+
+5.3 Returns & Refunds Policy
+
+Condition
+
+Eligibility
+
+Process
+
+Refund Timeline
+
+Damaged Product 7 days, with
+photos
+
+Auto-approval for
+verified images
+
+5-7 business days
+
+Wrong Item
+
+7 days, with
+unboxing video
+
+Instant approval
+
+5-7 business days
+
+Quality Issue
+
+7 days, with
+reason
+
+Vendor review
+(48hr)
+
+7-10 business
+days
+
+Size/Fit Issue
+
+7 days, unused
+with tags
+
+Exchange or
+refund
+
+7-10 business
+days
+
+Changed Mind
+
+Not eligible for
+food/health
+
+N/A
+
+N/A
+
+Non-Returnable Items: Prescription medicines, opened food packets, grooming
+services, customized products
+Return Process:
+1.​ Raise return request from order details
+2.​ Select reason + upload evidence
+3.​ Auto-approval or vendor review
+4.​ Pickup scheduled (free for platform fault)
+5.​ QC at warehouse
+6.​ Refund initiated to original payment method
+
+6. Vendor/Seller Dashboard
+6.1 Vendor Onboarding & Verification
+
+Registration Requirements:
+-​
+-​
+-​
+-​
+-​
+
+Business details: Legal name, GST number, PAN, business type
+Bank account: IFSC, account number, cancelled cheque
+Documents: Business registration, FSSAI license (for food), trademark
+Product catalogs: Initial 10+ SKUs for approval
+Agreement signature: Commission terms, quality standards
+
+Verification Process:
+
+Step
+
+Validation
+
+Approval Time
+
+Document Submission
+
+Admin review +
+automated checks
+
+2–3 business days
+
+Phone Verification
+
+OTP + call verification
+
+Instant
+
+Business Verification
+
+GST validation via govt
+API
+
+1 day
+
+Bank Verification
+
+Penny drop test
+
+Instant
+
+Quality Assessment
+
+Sample product check
+(optional)
+
+5–7 days
+
+Training
+
+Onboarding video
+modules
+
+Self-paced
+
+Vendor Tiers:
+
+Bronze: New vendors, 100 SKU limit, 20% commission
+-​ Silver: 50+ orders, 500 SKUs, 15% commission, priority support
+-​ Gold: 500+ orders, 4.5★+ rating, unlimited SKUs, 12% commission, featured
+placement
+-​ Platinum: Exclusive brands, bulk suppliers, negotiated commission (8-10%)
+-​
+
+6.2 Product Management
+
+Feature
+
+Functionality
+
+Bulk Actions
+
+Add Product
+
+Form with 50+ fields
+(title, description,
+images, variants,
+pricing)
+
+CSV upload (template
+provided)
+
+Inventory Sync
+
+Real-time stock updates,
+low-stock alerts
+(threshold: 5 units)
+
+Excel import, API
+integration
+
+Pricing Rules
+
+Base price, discount,
+% change across
+subscription pricing, bulk categories
+discounts
+
+Variant Management
+
+Size/flavor/color with
+individual SKUs, images,
+pricing
+
+Clone products with
+variations
+
+SEO Optimization
+
+Meta title, description,
+keywords, URL slug
+
+Auto-suggestions via AI
+
+Product Status
+
+Draft, Active, Out of
+Stock, Discontinued
+
+Bulk activate/deactivate
+
+Feature
+
+Functionality
+
+Bulk Actions
+
+Promotional Tools
+
+Featured product,
+coupons, flash sales
+
+Schedule campaigns
+
+Image Requirements: 5-10 images, 1200x1200px min, white background for
+main, lifestyle shots, compliance labels visible
+6.3 Order Fulfillment Dashboard
+
+Order Queue:
+New orders requiring action (accept/reject)
+-​ Ready to ship with packing slips
+-​ Awaiting pickup by courier
+-​ Returned orders for inspection
+-​
+
+Features:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Audio/push notification for new orders
+Accept multiple orders in one click
+Print shipping labels (thermal printer compatible)
+Generate manifest for courier handover
+WhatsApp integration for customer updates
+Bulk status updates
+
+6.4 Analytics & Reporting
+
+Report Type
+
+Metrics
+
+Visualization
+
+Sales Dashboard
+
+Daily/weekly/monthly
+revenue, order count,
+AOV
+
+Line charts, comparison
+to previous period
+
+Product Performance
+
+Best sellers, slow movers, Table with sortable
+conversion rates
+columns
+
+Report Type
+
+Metrics
+
+Visualization
+
+Traffic Analytics
+
+Page views, cart
+additions, purchase
+funnel
+
+Funnel chart
+
+Customer Insights
+
+New vs returning,
+geographic distribution
+
+Pie charts, heat maps
+
+Financial Reports
+
+Earnings, commissions,
+payouts, pending dues
+
+Bar charts,
+downloadable CSV
+
+Inventory Report
+
+Stock levels, dead stock,
+reorder alerts
+
+Grid view with filters
+
+Export Options: PDF, Excel, scheduled email reports (daily/weekly/monthly)
+6.5 Marketing Tools
+-​
+-​
+-​
+-​
+-​
+
+Coupons: Create discount codes (percentage/flat, min purchase, usage
+limits)
+Sponsored Listings: Pay ₹100-500/day for top search placement
+Flash Sales: Time-bound deals with countdown timers
+Bundle Offers: Create product combos at discounted pricing
+Loyalty Points: Reward repeat customers (1 point = ₹1, vendor-funded)
+
+6.6 Communication Center
+-​
+-​
+-​
+-​
+-​
+
+Order Messages: Chat with customers about specific orders
+Q&A Management: Answer product questions publicly
+Review Responses: Reply to reviews (positive/negative)
+Announcements: Broadcast to followers (new products, sales)
+Support Tickets: Escalate issues to platform admin
+
+6.7 Financial Management
+
+Payout Schedule: Weekly (every Monday) for previous week's delivered orders
+Settlement Calculation: (Order Value - Commission - Transaction Fee Adjustments) Transaction Fees: 2% for prepaid, 3% for COD Deductions: Returns,
+chargebacks, penalties (late shipping)
+Payout Dashboard:
+-​
+-​
+-​
+-​
+-​
+
+Current balance (orders delivered, not yet paid)
+Upcoming payout (scheduled amount + date)
+Payout history with UTR numbers
+Invoice generation for accounting
+Hold reasons (if any delays)
+
+7. Admin Panel (Platform Management)
+7.1 Dashboard Overview
+
+Key Metrics:
+-​
+-​
+-​
+-​
+-​
+-​
+
+GMV (Gross Merchandise Value): Daily/Monthly/Yearly
+Total Orders: Pending, Processing, Completed
+Active Users: Daily/Monthly actives, New registrations
+Vendor Stats: Total vendors, pending approvals, top performers
+Revenue: Commission earned, subscription income
+Support Tickets: Open, resolved, average response time
+
+7.2 User Management
+
+Function
+
+Capabilities
+
+Use Cases
+
+User Database
+
+View all users, search,
+filter (registration date,
+activity, location)
+
+Customer support, fraud
+detection
+
+Function
+
+Capabilities
+
+Use Cases
+
+Profile Editing
+
+Update details, reset
+password, merge
+duplicate accounts
+
+User-reported issues
+
+User Segmentation
+
+Create cohorts
+(high-value, inactive,
+first-time)
+
+Targeted campaigns
+
+Communication
+
+Send
+emails/SMS/notification
+s to segments
+
+Promotions, updates
+
+Ban/Suspension
+
+Block fraudulent users,
+dispute handling
+
+Policy violations
+
+Activity Logs
+
+Track user actions (login,
+orders, reviews)
+
+Audit trail
+
+7.3 Vendor Management
+
+Approval Workflow:
+New vendor queue with document viewer
+-​ Approve/reject with reason
+-​ Request additional information
+-​ Tier assignment and upgrade logic
+-​
+
+Performance Monitoring:
+Real-time metrics: Order fulfillment rate, cancellation rate, return rate,
+rating
+-​ Alerts: Below-threshold performance (auto-demotion)
+-​ Penalties: Late shipping charges, quality complaints
+-​ Rewards: Featured placement for top performers
+-​
+
+Dispute Resolution:
+Customer complaints against vendors
+-​ Vendor appeals on returns/refunds
+-​ Mediation chat interface
+-​ Final decision authority with compensation
+-​
+
+7.4 Product & Catalog Management
+
+Feature
+
+Description
+
+Control Level
+
+Category Management
+
+Create hierarchy (3 levels Full control
+deep), assign attributes
+
+Brand Management
+
+Add brands, verification,
+exclusivity contracts
+
+Approval required
+
+Attribute Library
+
+Define filterable
+attributes (size, flavor,
+age)
+
+Global templates
+
+Quality Control
+
+Flag inappropriate
+products, pricing errors
+
+Manual review + AI
+
+Featured Products
+
+Curate
+homepage/category
+page highlights
+
+Drag-drop interface
+
+Bulk Operations
+
+Delete, recategorize,
+price changes across
+vendors
+
+CSV-based
+
+7.5 Order Management & Intervention
+
+View all platform orders with advanced filters
+-​ Manually cancel/refund orders (with reason logging)
+-​
+
+Override return rejections by vendors
+-​ Contact customers/vendors via integrated messaging
+-​ Generate shipping labels for replacement orders
+-​ Flag suspicious orders (fraud detection)
+-​
+
+7.6 Promotions & Marketing
+
+Campaign Creation:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Sitewide sales (Diwali, Pet Day, Black Friday)
+Category-specific promotions (20% off Dog Food)
+Cashback offers (10% up to ₹200)
+Free shipping thresholds
+First-order discounts
+Referral programs (₹200 for referrer + referee)
+
+Banner Management:
+-​
+-​
+-​
+-​
+-​
+
+Homepage hero sliders (6-8 rotating)
+Category page banners
+Popup modals (exit-intent, first-visit)
+App splash screens
+A/B testing capabilities
+
+Email/SMS Campaigns:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Abandoned cart recovery (3 automated emails: 1hr, 24hr, 72hr)
+Order updates (6 touchpoints from confirmation to delivery)
+Reorder reminders (based on product lifespan)
+Birthday/anniversary specials
+Seasonal campaigns
+Newsletter (weekly pet care tips)
+
+7.7 Content Management System (CMS)
+
+Content Type
+
+Purpose
+
+Frequency
+
+Blog Posts
+
+SEO, education
+(nutrition, training,
+grooming)
+
+3-4 per week
+
+Video Library
+
+Product demos, care
+guides
+
+2-3 per week
+
+Breed Guides
+
+Comprehensive pet
+breed information
+
+Static, updated quarterly
+
+Health Articles
+
+Vet-reviewed medical
+content
+
+Weekly
+
+FAQs
+
+Common questions
+(shipping, returns,
+payments)
+
+On-demand
+
+Landing Pages
+
+Campaign-specific (New
+Year Sale 2026)
+
+Event-based
+
+SEO Tools:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Meta tag editor for all pages
+XML sitemap auto-generation
+Schema markup for products
+301 redirect manager
+Canonical URL settings
+Robots.txt editor
+
+7.8 Analytics & Business Intelligence
+
+Reports:
+
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Sales trends: Daily/weekly/monthly revenue graphs
+Conversion funnel: Homepage → PDP → Cart → Checkout → Order
+Traffic sources: Organic, paid, social, direct, referral
+Geographic heatmap: Orders by city/state
+Product analytics: Views, cart-adds, purchases by SKU
+Vendor contribution: Top 20% vendors generating 80% revenue
+Customer lifetime value: Cohort analysis
+Churn prediction: ML model for at-risk users
+
+Export & Scheduling:
+All reports downloadable as CSV/PDF
+-​ Scheduled reports via email
+-​ Data warehouse integration (BigQuery/Redshift)
+-​ API for custom integrations
+-​
+
+7.9 Financial & Payout Management
+-​
+-​
+-​
+-​
+-​
+-​
+
+Vendor payout queue with approval workflow
+Commission adjustments (manual overrides)
+Refund processing and tracking
+Tax reports (GST, TDS filings)
+Revenue forecasting dashboard
+Fraud transaction monitoring
+
+7.10 Support Ticket System
+
+Ticket Management:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Centralized queue (user + vendor tickets)
+Priority levels: Low, Medium, High, Critical
+Assignment to support agents
+SLA tracking (response time: 2hr, resolution: 24hr)
+Canned responses library
+Escalation workflow
+
+Integration:
+Email ticketing (support@petplatform.com)
+-​ Live chat transcripts
+-​
+
+WhatsApp Business API
+-​ Phone call logging
+-​
+
+8. Subscription System
+8.1 Subscription Plans (Inspired by Zigly+ and Woofbox)
+
+Plan Tiers:
+Plan
+
+Price
+
+Benefits
+
+Target Segment
+
+Basic
+
+₹899/month
+
+10% off all orders,
+free shipping on
+₹299+, priority
+support
+
+Budget-conscious
+, single pet
+
+Premium
+
+₹1,799/month
+
+15% off, free
+shipping always,
+monthly surprise
+box (₹500 value),
+1 free vet call
+
+Multi-pet owners
+
+Elite
+
+₹2,999/month
+
+20% off, free
+express shipping,
+weekly surprise
+box, unlimited vet
+calls, grooming
+discounts
+
+Premium segment
+
+Annual Plans: 2 months free (e.g., ₹10,788 for Basic = 10 months price for 12
+months)
+8.2 Surprise Box Curation
+
+Contents (Based on Woofbox model ): woofbox
+
+-​
+-​
+-​
+-​
+-​
+
+Premium treats (2-3 items)
+Interactive toy (1-2 items)
+Grooming product (shampoo/wipes)
+Health supplement sample
+Discount coupons (₹100-200 value)
+
+Customization:
+Pet profile-based (size, age, preferences)
+-​ Exclude allergens/dislikes
+-​ Toy preferences (plush/chew/puzzle)
+-​ Skip month option (up to 2 per year)
+-​
+
+8.3 Auto-Replenishment Subscriptions
+
+Product-Level Subscriptions:
+Applicable to: Food, litter, supplements, pee pads
+-​ Frequency: Weekly, Bi-weekly, Monthly, Every 45 days
+-​ Discount: 12-15% off retail price
+-​ Management: Pause, skip, reschedule, cancel anytime
+-​
+
+Features:
+-​
+-​
+-​
+-​
+-​
+
+Smart predictions (ML-based consumption tracking)
+Out-of-stock protection (auto-swap to similar product)
+Delivery date reminders (3 days before)
+One-click add more items to upcoming delivery
+Bundle multiple products in single subscription
+
+8.4 Subscription Management Dashboard
+
+User Interface:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Active subscriptions list with next delivery date
+Modify frequency/quantity
+Swap products within same category
+Payment method updates
+Billing history
+Pause (up to 60 days) or cancel
+
+Admin Controls:
+Subscription analytics (churn rate, MRR, LTV)
+-​ Failed payment recovery (3 retry attempts)
+-​ Reactivation campaigns for cancelled subs
+-​ Upgrade/downgrade tracking
+-​
+
+9. Delivery & Logistics Integration
+9.1 Logistics Partner Integration
+
+Primary Partners:
+Shiprocket (multi-courier aggregator)
+-​ Delhivery (nationwide network)
+-​ Shadowfax (hyperlocal, same-day)
+-​ Dunzo (on-demand for metros)
+-​
+
+API Integration:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Real-time rate calculation
+Automatic courier assignment (based on pincode, weight, speed)
+Label generation
+Tracking webhook updates
+NDR (Non-Delivery Report) management
+RTO (Return to Origin) handling
+
+9.2 Delivery Models
+
+Model
+
+Description
+
+Implementation
+
+Drop Shipping
+
+Vendor ships directly to
+customer
+
+Vendor manages
+logistics, platform tracks
+
+Fulfillment by Platform
+
+Inventory stored in
+central warehouses
+
+Platform handles pick,
+pack, ship
+
+Model
+
+Description
+
+Implementation
+
+Hybrid
+
+Popular items in
+warehouse, long-tail
+drop-shipped
+
+Dynamic routing logic
+
+Dark Stores
+
+Quick-commerce hubs in
+10 metros
+
+2-4 hour delivery for
+essentials
+
+9.3 Same-Day Delivery Infrastructure
+
+Coverage Cities: Delhi NCR, Mumbai, Bangalore, Hyderabad, Pune, Chennai,
+Kolkata, Ahmedabad, Jaipur, Lucknow
+Requirements:
+-​
+-​
+-​
+-​
+-​
+
+Order cutoff: 12 PM for same-day
+Pincode-level serviceability check
+Dedicated courier slots (3 time bands: 12-4 PM, 4-7 PM, 7-10 PM)
+SMS 30 mins before delivery
+Digital proof of delivery (photo + OTP)
+
+9.4 Packaging Standards
+
+Vendor Guidelines:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Branded boxes with platform logo (provided)
+Cushioning for fragile items
+Leak-proof for liquids
+Temperature control for perishables (ice packs)
+Invoice + return label inside
+Eco-friendly materials (biodegradable, recyclable)
+
+Special Handling:
+Fragile stickers for glass/ceramic
+-​ "Handle with care" for live animals (if permits obtained)
+-​ Gift wrapping (₹50 add-on)
+-​
+
+9.5 Tracking & Notifications
+
+Customer Touchpoints:
+1.​ Order confirmed - Email + SMS + Push
+2.​ Vendor shipped - Tracking link shared
+3.​ Out for delivery - Delivery partner details
+4.​ Delivered - Confirmation with review request
+5.​ Delay notifications - Proactive alerts
+
+Tracking Features:
+-​
+-​
+-​
+-​
+-​
+
+Live map (Google Maps API integration)
+Estimated time remaining
+Delivery partner contact (call/chat)
+Delivery photo upload
+Digital signature (for high-value items)
+
+9.6 Returns & Reverse Logistics
+
+Pickup Scheduling:
+Request return from order page
+-​ Select 2-hour pickup slot
+-​ Free pickup for platform faults, ₹50 for customer change-of-mind
+-​ Courier arrives with return label
+-​
+
+Quality Check Process:
+-​
+-​
+-​
+-​
+-​
+
+Warehouse inspection (condition, completeness)
+Photo documentation
+Vendor notification (24hr to contest)
+Refund/replacement initiation
+Restocking (if resellable) or disposal
+
+10. Payment Gateway Integration
+10.1 Primary Gateway: Razorpay
+
+Integration Features:
+
+-​
+-​
+-​
+-​
+-​
+-​
+
+Hosted checkout (secure Razorpay page)
+Custom checkout (embedded in platform)
+Payment methods: UPI, Cards, Netbanking, Wallets, EMI
+International cards (Visa, Mastercard, Amex)
+Recurring payments for subscriptions (eMandate/eNACH)
+Payment links (for offline customers)
+
+Developer Tools:
+Webhooks for real-time payment status
+-​ Retry failed payments (3 attempts with 24hr gap)
+-​ Refund API (instant to UPI, 5-7 days to cards)
+-​ Test mode for sandbox development
+-​
+
+10.2 Backup Gateways
+
+PayU: Fallback if Razorpay downtime
+-​ Cashfree: Vendor payouts (lower transaction fees)
+-​
+
+10.3 Payment Features
+
+Feature
+
+Description
+
+Business Logic
+
+Split Payments
+
+Auto-distribute to
+Commission deducted
+multiple vendors in single before vendor transfer
+order
+
+Tokenization
+
+Save cards securely
+(PCI-DSS Level 1)
+
+Encrypted tokens, no raw
+card data stored
+
+Dynamic Currency
+
+Show prices in USD/EUR
+for international users
+
+Forex conversion with 2%
+markup
+
+Fraud Detection
+
+Razorpay Shield
+(ML-based risk scoring)
+
+Auto-block high-risk
+transactions
+
+Feature
+
+Description
+
+Business Logic
+
+3D Secure
+
+OTP verification for
+cards
+
+Mandatory for
+transactions >₹2000
+
+Chargeback
+Management
+
+Dispute resolution
+workflow
+
+Evidence submission
+portal
+
+10.4 COD Management
+
+Eligibility Criteria:
+-​
+-​
+-​
+-​
+-​
+
+User account >30 days old OR phone verified
+Order value <₹5,000
+Address in serviceable pincode
+No previous COD cancellations >2 times
+Pay ₹50 COD fee
+
+Risk Mitigation:
+OTP verification before dispatch
+-​ Video call verification for high-value COD
+-​ Blacklist repeat offenders
+-​
+
+10.5 Financial Reconciliation
+-​
+-​
+-​
+-​
+-​
+
+Daily settlement reports (payment gateway)
+Automated bank reconciliation
+Vendor payout matching
+GST input credit tracking
+TDS deductions (1% on vendor payouts >₹30,000/month)
+
+11. Customer Support System
+11.1 Support Channels
+Channel
+
+Availability
+
+Response Time
+
+Use Cases
+
+Live Chat
+
+24/7 (bot + human)
+
+<2 min
+
+Quick queries,
+order status
+
+WhatsApp Business
+
+8 AM - 10 PM IST
+
+<5 min
+
+Order updates,
+return requests
+
+Email
+
+24/7
+
+<2 hours
+
+Detailed issues,
+complaints
+
+Phone
+
+9 AM - 9 PM IST
+
+<1 min wait
+
+Urgent order issues,
+elderly users
+
+In-App Tickets
+
+24/7
+
+<4 hours
+
+Technical issues,
+account problems
+
+11.2 AI Chatbot (First-Line Support)
+
+Capabilities:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Order tracking ("Where's my order #12345?")
+Return/refund status
+Account queries (password reset, profile updates)
+FAQs (shipping times, payment methods)
+Product recommendations
+Escalate to human if unresolved in 3 exchanges
+
+Tech Stack: Dialogflow/Rasa, integrated with order database for personalized
+responses
+11.3 Human Agent Dashboard
+
+Features:
+Unified inbox (chat, email, tickets)
+-​ Customer context panel (order history, value, previous tickets)
+-​ Quick actions (refund, cancel, extend delivery)
+-​
+
+Canned responses library (50+ templates)
+-​ Screen sharing for technical help
+-​ Ticket tagging and routing
+-​
+
+Agent Metrics:
+Average handling time (target: 5 min)
+-​ First contact resolution (target: 80%)
+-​ Customer satisfaction score (CSAT, target: 4.5/5)
+-​ Daily ticket volume per agent (40-50)
+-​
+
+11.4 Self-Service Portal
+
+Help Center:
+-​
+-​
+-​
+-​
+-​
+
+200+ FAQ articles
+Video tutorials (account setup, placing orders)
+Shipping policy, return policy, terms
+Search functionality with AI suggestions
+Upvote/downvote for article helpfulness
+
+Order Management:
+-​
+-​
+-​
+-​
+-​
+
+Track order without login (order ID + email)
+Cancel order (if not shipped)
+Download invoice
+Raise return request
+Report issue (damaged, wrong item)
+
+11.5 Escalation Matrix
+Issue Type
+
+L1 (Agent)
+
+L2
+(Supervisor)
+
+L3 (Manager)
+
+L4
+(Leadership)
+
+Order Queries
+
+✓
+
+-
+
+-
+
+-
+
+Payment Issues
+
+✓
+
+✓ (if dispute)
+
+-
+
+-
+
+Vendor
+Complaints
+
+-
+
+✓
+
+✓ (if legal)
+
+-
+
+Issue Type
+
+L1 (Agent)
+
+L2
+(Supervisor)
+
+L3 (Manager)
+
+L4
+(Leadership)
+
+Platform Bugs
+
+✓ (log)
+
+-
+
+✓ (dev team)
+
+-
+
+Fraud/Security
+
+-
+
+-
+
+✓
+
+✓
+
+Refund >₹10,000
+
+-
+
+✓
+
+✓ (approval)
+
+-
+
+14. Marketing & Growth Strategy
+14.1 Customer Acquisition
+Channel
+
+Strategy
+
+Budget Allocation
+
+SEO
+
+Blog content (200+
+articles), product page
+optimization
+
+15%
+
+Google Ads
+
+Search campaigns (pet
+food keywords), Shopping
+ads
+
+30%
+
+Facebook/Instagram
+
+Carousel ads, video ads,
+retargeting
+
+25%
+
+Influencer Marketing
+
+Pet influencers (10k-100k
+followers), unboxing videos
+
+15%
+
+Referral Program
+
+₹200 for referrer + referee
+on first order
+
+10%
+
+Partnerships
+
+Vet clinics, pet adoption
+centers, groomers
+
+5%
+
+CAC Target: ₹300 per customer LTV Target: ₹4,500 (15:1 LTV:CAC ratio)
+14.2 Retention Strategies
+-​
+
+Email Campaigns: Welcome series (5 emails), reorder reminders, birthday
+discounts
+
+Push Notifications: Price drops on wishlisted items, cart abandonment (3
+reminders)
+-​ Loyalty Program: Earn 1 point per ₹100 spent, redeem at 1 point = ₹1
+-​ Subscription Incentives: 15% discount, skip hassle of reordering
+-​ Personalization: Product recommendations based on purchase history
+-​
+
+14.3 Community Building
+-​
+-​
+-​
+-​
+-​
+
+Pet Parent Forum: Discussion boards (moderated)
+User-Generated Content: Photo contests (#MyPetStory), feature on
+homepage
+Expert Content: Weekly vet Q&A, grooming tutorials
+Local Events: Adoption drives, pet meetups (partner with NGOs)
+Social Media: Instagram-first strategy (pet photos, reels)
+
+14.4 Launch Strategy (90-Day Plan)
+
+Pre-Launch (30 days):
+Landing page with email signup (10,000 signups target)
+-​ Influencer seeding (50 micro-influencers)
+-​ Vendor onboarding (100 vendors, 5,000 SKUs)
+-​ Beta testing (500 users)
+-​
+
+Launch (Day 1-30):
+Press release (TechCrunch, YourStory)
+-​ Promotional offer (Flat 30% off + free shipping)
+-​ Social media blitz (₹5L ad spend)
+-​ Launch event (virtual, with pet celebs)
+-​
+
+Post-Launch (Day 31-90):
+-​
+-​
+-​
+-​
+-​
+
+Optimize based on feedback
+Expand vendor base to 200
+Launch subscription boxes
+Referral program activation
+First cohort retention analysis
+
+15. Success Metrics & KPIs
+15.1 Business Metrics
+
+Metric
+
+Month 3
+
+Month 6
+
+Month 12
+
+GMV
+
+₹50L
+
+₹2Cr
+
+₹5Cr
+
+Orders
+
+2,000
+
+8,000
+
+25,000
+
+Active Users
+
+5,000
+
+15,000
+
+50,000
+
+Vendors
+
+100
+
+150
+
+250
+
+AOV
+
+₹1,000
+
+₹1,200
+
+₹1,500
+
+15.2 Product Metrics
+-​
+-​
+-​
+-​
+-​
+
+Conversion Rate: Homepage → Purchase (target: 3-4%)
+Cart Abandonment: 70% initially, reduce to 50% via retargeting
+App Downloads: 40% of web users (target: 20k downloads in 12 months)
+Subscription Rate: 20% of customers by month 6
+Repeat Purchase Rate: 40% by month 12
+
+15.3 Operational Metrics
+-​
+-​
+-​
+-​
+-​
+
+Order Fulfillment Time: 95% within promised timeline
+Return Rate: <5% (industry avg: 8-10%)
+Customer Support CSAT: 4.5+/5
+Vendor Payout Accuracy: 99%+
+Platform Uptime: 99.9% (43 min downtime/month max)
+
+16. Risks & Mitigation
+Risk
+
+Impact
+
+Probability
+
+Mitigation
+
+Vendor quality
+issues
+
+High (brand
+damage)
+
+Medium
+
+Strict onboarding,
+sample checks,
+ratings
+
+Risk
+
+Impact
+
+Probability
+
+Mitigation
+
+Logistics delays
+
+Medium (customer
+dissatisfaction)
+
+High
+
+Multi-courier
+strategy, proactive
+alerts
+
+Payment fraud
+
+High (financial loss)
+
+Low
+
+Razorpay Shield,
+manual review
+high-value
+
+Data breach
+
+Very High (legal,
+trust)
+
+Low
+
+Security audits,
+encryption,
+compliance
+
+Competition
+(Zigly/Supertails)
+
+High (market share) High
+
+Regulatory changes Medium
+(operational)
+
+Tech scalability
+
+Medium
+
+Medium (downtime) Medium
+
+17. Roadmap
+17.1 Phase 1: MVP (Months 0-6)
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Core e-commerce (browse, cart, checkout, orders)
+100 vendors, 5,000 products
+Web + mobile apps
+Basic subscription (food auto-replenishment)
+Metro delivery (10 cities)
+Razorpay integration
+Email/chat support
+
+Differentiation via
+multi-vendor,
+pricing
+Legal team,
+compliance
+monitoring
+Auto-scaling, load
+testing, CDN
+
+17.2 Phase 2: Growth (Months 7-12)
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Surprise box subscriptions
+Vet consultation integration (video calls)
+250 vendors, 15,000 products
+Pan-India shipping
+Same-day delivery (expanded)
+Loyalty program
+Influencer marketplace (connect brands with influencers)
+Blog + video content
+
+17.3 Phase 3: Scale (Year 2)
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+International expansion (Dubai, Singapore)
+B2B portal (vet clinics, pet shops bulk ordering)
+Private label products
+Pet insurance tie-ups
+Grooming service marketplace (at-home bookings)
+AI-powered health monitoring (connect with pet wearables)
+Franchise model for dark stores
+Acquisition strategy (smaller pet stores)
+
+18. Budget & Financial Projections
+18.1 Initial Investment (₹50L)
+Category
+
+Amount
+
+Allocation
+
+Technology Development
+
+₹15-20L
+
+30%
+
+Marketing & Launch
+
+₹12L
+
+24%
+
+Operations (6 months)
+
+₹10L
+
+20%
+
+Legal & Compliance
+
+₹3L
+
+6%
+
+Vendor Onboarding
+
+₹5L
+
+10%
+
+Contingency
+
+₹5L
+
+10%
+
+18.2 Revenue Model
+-​
+-​
+-​
+-​
+-​
+
+Commission: 12-20% per sale (avg 15%)
+Subscription: ₹899-2,999/month (30% margin)
+Advertising: Vendor sponsored listings (₹5L/month by month 12)
+Delivery Markup: ₹20-40 per order
+Payment Gateway Charges: 2% (pass-through)
+
+18.3 Break-Even Analysis
+
+Monthly Fixed Costs: ₹8L (team, infra, marketing)
+-​ Contribution Margin: 18% (avg commission + delivery markup)
+-​ Break-Even GMV: ₹44L/month
+-​ Expected Break-Even: Month 9-10
+-​
+
+Conclusion & Next Steps
+This comprehensive PRD outlines a robust multi-vendor pet care e-commerce
+platform leveraging modern JavaScript technologies (Nuxt.js + React
+Native/Expo) to compete with established players like Zigly and Supertails. The
+platform differentiates through vendor diversity, competitive pricing, subscription
+models inspired by Zigly+, and seamless omnichannel experience.
+
+Tech Stack
+
+12. Technology Architecture
+12.1 Frontend Stack
+
+Web Application (Nuxt.js 3+):
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Framework: Nuxt 3.x with Vue 3 Composition API
+Rendering: SSR (Server-Side Rendering) for SEO + static generation for
+blogs
+State Management: Pinia (Vue 3 official)
+UI Library: Tailwind CSS + Headless UI components
+Forms: VeeValidate + Yup schemas
+HTTP Client: Axios with interceptors
+Image Optimization: Nuxt Image module (WebP, lazy loading)
+PWA: Service workers for offline cart persistence
+
+Mobile Application (React Native + Expo):
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Framework: React Native 0.73+ with Expo SDK 50+
+Navigation: React Navigation v6
+State: Redux Toolkit + RTK Query
+UI: React Native Paper + custom components
+Push Notifications: Expo Notifications + Firebase Cloud Messaging
+Maps: Google Maps SDK
+Payments: Razorpay React Native SDK
+Deep Linking: Universal links for product pages
+OTA Updates: Expo Updates for hotfixes
+
+Shared Code:
+API client library (common API calls)
+-​ Business logic utils (cart calculations, validations)
+-​ Type definitions (TypeScript interfaces)
+-​ Constants (API endpoints, config)
+-​
+
+12.2 Backend Stack
+
+Nuxt.js Server Routes (API Layer):
+
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+-​
+
+Server directory with Nitro engine
+RESTful API design + GraphQL for complex queries
+Authentication: JWT (access + refresh tokens)
+Session: Redis-backed sessions
+File uploads: Multer → S3
+Background jobs: BullMQ with Redis
+Rate limiting: 100 req/min per IP
+API versioning: /api/v1/
+
+Microservices (Critical Functions):
+-​
+-​
+-​
+-​
+-​
+
+Payment Service (Node.js): Razorpay integration, webhook handling
+Notification Service (Python): Email (SendGrid), SMS (Twilio), Push (FCM)
+Search Service (Elasticsearch): Product search, autocomplete
+Recommendation Service (Python + ML): Product suggestions,
+personalization
+Image Processing (Node.js): Resize, compress, format conversion
+
+12.3 Database Architecture
+
+Primary Database: PostgreSQL 15+
+-​
+-​
+-​
+-​
+-​
+
+Hosted: AWS RDS with Multi-AZ deployment
+Tables: 50+ (users, products, orders, reviews, etc.)
+Indexing: B-tree on foreign keys, GIN for full-text search
+Partitioning: Orders table by month for performance
+Backup: Daily automated, 30-day retention
+
+Schema Highlights:
+users (id, email, phone, name, created_at)
+pet_profiles (id, user_id, name, breed, age, health_data)
+products (id, vendor_id, title, description, price, stock)
+product_variants (id, product_id, size, flavor, sku, price)
+orders (id, user_id, total, status, created_at)
+order_items (id, order_id, product_id, quantity, price)
+
+reviews (id, product_id, user_id, rating, comment)
+subscriptions (id, user_id, plan, status, next_billing)
+Caching: Redis 7+
+-​
+-​
+-​
+-​
+-​
+
+Session storage (30 min TTL)
+Product catalog cache (5 min TTL)
+Homepage content (1 hour TTL)
+Rate limiting counters
+Queue management (BullMQ)
+
+Search: Algolia / Meilisearch
+-​
+-​
+-​
+-​
+-​
+
+Product index (title, description, tags)
+Typo tolerance, synonyms
+Faceted search (filters)
+Geo-search for nearby vendors
+Analytics (search trends)
+
+File Storage: AWS S3
+Product images: /products/{vendor_id}/{product_id}/
+-​ User uploads: /users/{user_id}/
+-​ Documents: /documents/invoices/
+-​ CDN: CloudFront with edge caching
+-​
+
+Analytics: Google BigQuery
+Daily ETL from PostgreSQL
+-​ User behavior tracking
+-​ Sales reports, cohort analysis
+-​ Data retention: 2 years
+-​
+
+12.4 Infrastructure (AWS Mumbai Region)
+
+Service
+
+Purpose
+
+Configuration
+
+EC2
+
+Web/API servers
+
+t3.medium (2 instances,
+auto-scaling)
+
+RDS
+
+PostgreSQL database
+
+db.t3.medium (Multi-AZ)
+
+ElastiCache
+
+Redis cluster
+
+cache.t3.micro (2 nodes)
+
+S3
+
+File storage
+
+Standard tier, lifecycle to
+Glacier after 1 year
+
+CloudFront
+
+CDN
+
+Edge locations in India
+
+Route 53
+
+DNS management
+
+Health checks, failover
+
+Lambda
+
+Serverless functions
+
+Image processing,
+webhooks
+
+ECS/Fargate
+
+Microservices
+
+Containerized services
+
+SQS
+
+Message queues
+
+Order processing,
+notifications
+
+SNS
+
+Pub/Sub
+
+Event-driven architecture
+
+CloudWatch
+
+Monitoring
+
+Logs, metrics, alarms
+cloudfirst
+
+Cost Estimation (Monthly):
+
+-​
+-​
+-​
+-​
+-​
+-​
+
+Compute (EC2): ₹8,000
+Database (RDS): ₹12,000
+Storage (S3): ₹2,000
+CDN (CloudFront): ₹5,000
+Other services: ₹8,000
+Total: ~₹35,000/month (scales with traffic)
+
+12.5 DevOps & CI/CD
+
+Version Control: GitHub (private repos) CI/CD Pipeline: GitHub Actions
+Run tests (Jest, Cypress)
+-​ Build Docker images
+-​ Deploy to staging → production
+-​ Database migrations (Prisma/Knex)
+-​
+
+Environments:
+Development (local Docker Compose)
+-​ Staging (AWS, replica of production)
+-​ Production (AWS with load balancing)
+-​
+
+Deployment Strategy:
+Blue-green deployments (zero downtime)
+-​ Database migrations during low-traffic hours
+-​ Feature flags for A/B testing
+-​ Rollback capability within 5 minutes
+-​
+
+Monitoring:
+APM: New Relic / Datadog
+-​ Error tracking: Sentry
+-​ Uptime: Pingdom (99.9% SLA target)
+-​ Logs: CloudWatch Logs + ELK stack
+-​
+
+13. Security & Compliance
+13.1 Data Security
+
+Measure
+
+Implementation
+
+Standard
+
+HTTPS
+
+SSL/TLS certificates
+(Let's Encrypt)
+
+TLS 1.3
+
+Encryption at Rest
+
+Database encryption
+(AWS RDS)
+
+AES-256
+
+Encryption in Transit
+
+All API calls encrypted
+
+TLS 1.3
+
+Password Hashing
+
+Bcrypt with salt rounds =
+10
+
+Industry standard
+
+API Authentication
+
+JWT with RS256 signing
+
+OAuth 2.0
+
+PCI-DSS
+
+Payment tokenization
+(Razorpay handles)
+razorpay
+
+Level 1 compliance
+
+DDoS Protection
+
+AWS Shield Standard
+
+Automatic
+
+WAF
+
+AWS WAF with custom
+rules
+
+SQL injection, XSS
+prevention
+
+Rate Limiting
+
+100 req/min per IP,
+1000/hour
+
+Prevents abuse
+
+13.2 Authentication & Authorization
+
+User Auth:
+
+Multi-factor authentication (optional, SMS/email OTP)
+-​ Session timeout: 30 minutes inactivity
+-​ Device fingerprinting for fraud detection
+-​ Login history tracking
+-​
+
+Vendor Auth:
+Mandatory 2FA for vendor accounts
+-​ IP whitelisting option
+-​ Role-based access control (owner, manager, staff)
+-​ Audit logs for all actions
+-​
+
+Admin Auth:
+2FA mandatory (Google Authenticator)
+-​ IP restrictions (office/VPN only)
+-​ Session timeout: 15 minutes
+-​ Complete audit trail
+-​
+
+13.3 Privacy & Compliance
+
+GDPR/Data Protection:
+-​
+-​
+-​
+-​
+-​
+
+Privacy policy (clear, accessible)
+Cookie consent banner
+Data export (user requests their data)
+Right to deletion (anonymize user data)
+Data retention: 2 years post-account closure
+
+Indian Regulations:
+-​
+-​
+-​
+-​
+-​
+
+GST compliance (18% on most pet products)
+TDS deductions (vendor payouts)
+FSSAI licensing (for food vendors)
+Drugs & Cosmetics Act (for medicines)
+Prevention of Cruelty to Animals Act compliance
+
+Terms of Service:
+-​
+
+User agreement (clear liability clauses)
+
+Vendor agreement (commission, quality standards)
+-​ Refund policy (7-day window)
+-​ Shipping policy (delivery timelines)
+-​ Dispute resolution (arbitration clause)
+-​
+
+13.4 Fraud Prevention
+
+Mechanisms:
+-​
+-​
+-​
+-​
+-​
+-​
+
+Razorpay Shield (ML-based risk scoring)
+Address verification (Google Maps API)
+Velocity checks (multiple orders from same IP)
+Email/phone verification
+COD restrictions (history-based)
+High-value order manual review (>₹25,000)
+
+Red Flags:
+-​
+-​
+-​
+-​
+-​
+
+Mismatched shipping/billing address
+New account with high-value order
+Multiple failed payment attempts
+VPN/proxy usage
+Bulk orders of high-demand items
+
+
