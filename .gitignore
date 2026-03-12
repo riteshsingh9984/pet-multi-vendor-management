@@ -1,4 +1,10 @@
-# Brain / AI artifacts
+# PDF and text documents (keep locally, do not commit)
+*.pdf
+*.txt
+*.doc
+*.docx
+
+# AI / editor artifacts
 .gemini/
 
 # OS

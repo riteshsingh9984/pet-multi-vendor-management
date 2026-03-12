@@ -1,0 +1,8 @@
+# Ensure GitHub detects both Java and JavaScript
+*.java linguist-language=Java linguist-detectable=true
+*.jsx  linguist-language=JavaScript linguist-detectable=true
+*.js   linguist-language=JavaScript linguist-detectable=true
+
+# Exclude generated/vendor files from language stats  
+frontend/node_modules/** linguist-vendored=true
+backend/target/** linguist-generated=true
